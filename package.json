@@ -1,0 +1,30 @@
+{
+  "name": "yupi-x-helper",
+  "version": "1.1.0",
+  "description": "Restore X (Twitter) timeline view counts while keeping the new Grok button — 100% native UI, zero extra API requests. For Chrome, Edge, Brave, Arc, Firefox, Safari and Userscript.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit:security": "node scripts/build.mjs --audit-only",
+    "build": "node scripts/build.mjs",
+    "build:zip": "node scripts/build.mjs --zip"
+  },
+  "keywords": [
+    "x",
+    "twitter",
+    "view-count",
+    "chrome-extension",
+    "firefox-addon",
+    "edge-extension",
+    "safari-extension",
+    "userscript",
+    "grok",
+    "manifest-v3"
+  ],
+  "author": "liyupi (程序员鱼皮)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liyupi/yupi-x-helper.git"
+  }
+}

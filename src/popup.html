@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>鱼皮的 X 助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path
+                d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>鱼皮的 X 助手</h1>
+            <span class="subtitle">时间线曝光量恢复 · 纯本地渲染</span>
+          </div>
+        </div>
+        <span id="statusBadge" class="status-badge status-idle">检测中</span>
+      </header>
+
+      <main class="content">
+        <section class="card">
+          <label class="row toggle-row" for="enabledToggle">
+            <div class="row-info">
+              <div class="row-title">恢复时间线曝光量</div>
+              <div class="row-desc">在主页、个人页、搜索与列表显示浏览数</div>
+            </div>
+            <span class="switch">
+              <input id="enabledToggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section id="optionsGroup" class="options-group">
+          <section class="card">
+            <div class="section-label">显示模式</div>
+            <div class="mode-list" role="radiogroup" aria-label="显示模式">
+              <label class="mode-option" data-mode="coexist">
+                <input type="radio" name="mode" value="coexist" checked />
+                <div class="mode-body">
+                  <div class="mode-head">
+                    <span class="mode-title">保留底部 Grok 模式</span>
+                    <span class="tag-recommend">推荐</span>
+                  </div>
+                  <div class="mode-desc">
+                    保留新版底部 Grok 按钮，同时在点赞旁按 100% 原版风格展示曝光量
+                  </div>
+                </div>
+              </label>
+
+              <label class="mode-option" data-mode="native">
+                <input type="radio" name="mode" value="native" />
+                <div class="mode-body">
+                  <div class="mode-head">
+                    <span class="mode-title">经典原生模式</span>
+                  </div>
+                  <div class="mode-desc">
+                    由 X 原版组件接管底部曝光量，Grok 按钮移回帖子右上角
+                  </div>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section class="card">
+            <label class="row toggle-row" for="exactCountToggle">
+              <div class="row-info">
+                <div class="row-title">显示精确数字</div>
+                <div class="row-desc">展示完整数字（如 203,896 而非 20.3万），实时生效</div>
+              </div>
+              <span class="switch">
+                <input id="exactCountToggle" type="checkbox" />
+                <span class="slider"></span>
+              </span>
+            </label>
+          </section>
+        </section>
+
+        <div id="reloadBanner" class="reload-banner hidden">
+          <span id="reloadText">设置已保存，刷新当前 X 页面生效</span>
+          <button id="reloadBtn" type="button" class="reload-btn">立即刷新</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="safety-line">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"
+            />
+          </svg>
+          <span>零额外请求 · 不读 Cookie · 100% 官方同源数据</span>
+        </div>
+        <div id="liveMeta" class="live-meta">v1.1.0</div>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
